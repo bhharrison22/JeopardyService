@@ -3,6 +3,7 @@ package com.empire.JeopardyService.controller;
 import com.empire.JeopardyService.model.Buzzer;
 import com.empire.JeopardyService.model.GameRecord;
 import com.empire.JeopardyService.service.BuzzerRegistrationService;
+import com.empire.JeopardyService.service.GameLogicService;
 import org.apache.coyote.BadRequestException;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -15,9 +16,11 @@ import java.util.List;
 public class BuzzerRegistrationController {
 
     private final BuzzerRegistrationService buzzerRegistrationService;
+    private final GameLogicService gameLogicService;
 
-    public BuzzerRegistrationController(BuzzerRegistrationService buzzerRegistrationService) {
+    public BuzzerRegistrationController(BuzzerRegistrationService buzzerRegistrationService, GameLogicService gameLogicService) {
         this.buzzerRegistrationService = buzzerRegistrationService;
+        this.gameLogicService = gameLogicService;
     }
 
     @GetMapping(path = "/api/test")
@@ -29,6 +32,12 @@ public class BuzzerRegistrationController {
     public ResponseEntity<List<Buzzer>> listBuzzers() {
         return new ResponseEntity<>(GameRecord.buzzers, HttpStatus.OK);
     }
+
+    @GetMapping(path = "/api/buzzerz/{buzzerId}")
+    public ResponseEntity<Buzzer> buzzerInfo(@PathVariable String buzzerId) throws BadRequestException {
+        return new ResponseEntity<>(gameLogicService.fetchBuzzer(buzzerId), HttpStatus.OK);
+    }
+
 
     @PostMapping(path = "/api/buzzer/register")
     public ResponseEntity<String> registerBuzzer(@RequestBody Buzzer buzzer) {

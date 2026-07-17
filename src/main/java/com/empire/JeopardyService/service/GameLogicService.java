@@ -48,7 +48,7 @@ public class GameLogicService {
         return buzzer.getBuzzed() == null && buzzTime.isAfter(buzzer.getLockout()) && GameRecord.buzzersEnabled;
     }
 
-    private Buzzer fetchBuzzer(String buzzerId) throws BadRequestException {
+    public Buzzer fetchBuzzer(String buzzerId) throws BadRequestException {
         return GameRecord.buzzers.stream().filter(b -> b.getBuzzerId().equalsIgnoreCase(buzzerId)).findAny()
                 .orElseThrow(() -> new BadRequestException("Buzzer " + buzzerId + " not found"));
     }

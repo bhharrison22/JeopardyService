@@ -79,6 +79,14 @@ public class GameLogicService {
     }
 
     private int calculateScoreChange(ScoreRequest scoreRequest) {
-        return scoreRequest.isCorrect() ? scoreRequest.getValue() : (int) (scoreRequest.getValue() * -1 * GameConfig.wrongAnswerModifier);
+        return (int) (correctModifier(scoreRequest.isCorrect()) * scoreRequest.getValue() * wrongModifier(scoreRequest));
+    }
+
+    private double correctModifier(boolean correct) {
+        return correct ? 1 : -1;
+    }
+
+    private double wrongModifier(ScoreRequest scoreRequest) {
+        return scoreRequest.isCorrect() || scoreRequest.isDailyDouble() ? 1 : GameConfig.wrongAnswerModifier;
     }
 }

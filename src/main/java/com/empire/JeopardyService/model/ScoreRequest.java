@@ -13,4 +13,5 @@ public class ScoreRequest {
     private String buzzerId;
     private Integer value;
     private boolean correct;
+    private boolean dailyDouble;
 }
